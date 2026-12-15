@@ -25,4 +25,5 @@ import os
 os.environ.setdefault("GOOGLE_CLOUD_PROJECT", "test-project")
 os.environ.setdefault("GOOGLE_CLOUD_LOCATION", "global")
 os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "True")
+os.environ.setdefault("MODEL", "gemini-3.5-flash")
 os.environ.setdefault("GITHUB_PERSONAL_ACCESS_TOKEN", "fixture-value")
