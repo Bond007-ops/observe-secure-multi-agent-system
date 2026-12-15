@@ -1,0 +1,9 @@
+observability.googleapis.com
+cloudtrace.googleapis.com
+telemetry.googleapis.com
+apphub.googleapis.com
+apptopology.googleapis.com
+agentregistry.googleapis.com
+cloudasset.googleapis.com
+monitoring.googleapis.com
+logging.googleapis.com
