@@ -17,3 +17,7 @@ bash scripts/01-prepare.sh
 ```
 
 The script checks the active project, resolves the organization and project number, enables the infrastructure APIs and verifies all nine services in the [observability inventory](config/observability-apis.txt).
+
+Use dedicated development credentials and a private terminal. Run `bash scripts/deploy.sh github` and `bash scripts/deploy.sh salesforce` after the prerequisite APIs are ready. Each command packages a clean copy of one committed app. The GitHub integration uses the repository and organization read capabilities of a temporary personal access token. The Salesforce app uses client credentials and its My Domain host.
+
+The training deployment uses the CLI's environment-variable interface. The arguments and runtime configuration can contain credentials. Keep diagnostics private, use a disposable project and revoke temporary access at the end. For production, prefer managed secret references or Auth Manager. The [source notes](THIRD_PARTY.md) distinguish the deployed applications from the optional Terraform scaffolds.
