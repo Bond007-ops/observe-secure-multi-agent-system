@@ -21,3 +21,9 @@ The script checks the active project, resolves the organization and project numb
 Use dedicated development credentials and a private terminal. Run `bash scripts/deploy.sh github` and `bash scripts/deploy.sh salesforce` after the prerequisite APIs are ready. Each command packages a clean copy of one committed app. The GitHub integration uses the repository and organization read capabilities of a temporary personal access token. The Salesforce app uses client credentials and its My Domain host.
 
 The training deployment uses the CLI's environment-variable interface. The arguments and runtime configuration can contain credentials. Keep diagnostics private, use a disposable project and revoke temporary access at the end. For production, prefer managed secret references or Auth Manager. The [source notes](THIRD_PARTY.md) distinguish the deployed applications from the optional Terraform scaffolds.
+
+### 2. Produce trace data
+
+Run `bash scripts/02-traces.sh` after both deployments are ready. The [Cloud Run exporter](agents/salesforce-agent/app/app_utils/telemetry.py) uses the ADK OpenTelemetry integration with cloud tracing enabled. The service account running this revision receives the telemetry writer role. The [GitHub specialist](agents/github-agent/app/app_utils/telemetry.py) uses Agent Runtime instrumentation. Its query uses the base reasoning engine URL and the ADK app name.
+
+In Trace Explorer, filter the last hour for `call_llm` or `agent_run` and inspect child spans. Registry membership establishes inventory. Trace spans provide the evidence for actual requests.
